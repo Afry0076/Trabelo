@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Own a square of Sandygate · Hallam FC</title>
+<meta name="description" content="Own one of 1,860 squares of the pitch at Sandygate, the world's oldest football ground. £10 each.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06122E">
+<link rel="preload" href="fonts-hallam-fc/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-hallam-fc/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hallam-fc-site.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'%3E%3Cpath d='M32 2 60 10v28c0 18-13 30-28 36C17 68 4 56 4 38V10Z' fill='%2306122E'/%3E%3Cpath d='M32 11 51.5 16.5V38c0 13-9 21.6-19.5 26.6C21.5 59.6 12.5 51 12.5 38V16.5Z' fill='%231E4FD8'/%3E%3Cpath d='M23 21h5.5v10h7V21H41v26h-5.5V36.5h-7V47H23Z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-page="squares">
+<div id="top"></div>
+<main id="main">
+<section class="phero on-dark">
+  <div class="art" data-art="ball"></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="hallam-fc-index.html">Home</a><span>/</span><span>Back Hallam</span><span>/</span><span>Own a square</span></nav>
+      <h1 class="h-xl split-words">1,860 squares. <span class="serif">One is yours.</span></h1>
+      <p class="lead" data-r data-d="2">We've cut the pitch at the world's oldest ground into 1,860 squares, one for every year in the date the club was founded. £10 puts your name on one, forever on this website.</p>
+      <div class="cta-row" style="margin-top:1.8rem" data-r data-d="3"><a class="btn b-white lg" href="#pitch">Pick your square <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn b-ghost lg" type="button" data-sqa="lucky">Lucky dip</button></div>
+    </div>
+    <div class="pop dark" data-r="zoom" data-d="2">
+      <span class="kicker">So far</span>
+      <div class="big-num" style="color:#fff;font-size:4rem;margin-top:.6rem" data-sq="count">0</div>
+      <p>squares claimed, raising <b style="color:#fff" data-sq="raised">£0</b>. <b style="color:#fff" data-sq="left">0</b> still free.</p>
+      <p class="mono" style="margin-top:.8rem;color:#FFD98A;font-size:.6rem">Example numbers for the demo</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pitch">
+  <div class="wrap">
+    <div class="split top wl">
+      <div>
+        <div class="bp bp-pad" data-r="zoom" style="position:relative">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+            <span class="mono" style="color:var(--sky)">← Shed End · Cricket Net End →</span>
+            <span style="display:flex;gap:.4rem"><label class="sr" for="sqFind">Find square number</label><input id="sqFind" type="number" min="1" max="1860" placeholder="Square №" style="width:120px;border-radius:999px;border:1px solid var(--wline);background:rgba(255,255,255,.08);color:#fff;padding:.5rem .9rem"><button class="btn b-white sm" type="button" data-sqa="find">Find</button></span>
+          </div>
+          <div class="sqwrap"><canvas id="sqCanvas" aria-label="The pitch divided into 1,860 squares. Pick one to claim it."></canvas></div>
+          <div class="sqtip" id="sqTip"></div>
+          <div class="legend"><span><i style="background:rgba(255,255,255,.85)"></i>Claimed (example)</span><span><i style="background:#FFD98A"></i>Yours</span><span><i style="background:#1F4FD8;border:1px solid rgba(255,255,255,.4)"></i>Free · £10</span></div>
+        </div>
+        <p class="mono muted" style="margin-top:.8rem">On a phone, swipe sideways to see the whole pitch</p>
+      </div>
+      <aside class="panel side" id="sqPanel" aria-live="polite" data-r data-d="1"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec ink on-dark">
+  <div class="wrap split top">
+    <div>
+      <span class="kicker" data-r>Just claimed</span>
+      <h2 class="split-words" style="margin-top:.8rem">Names on <span class="serif">the pitch.</span></h2>
+      <p class="lead" style="margin-top:1rem" data-r data-d="1">Families, regulars, local firms, and plenty of squares in memory of someone who stood on the Shed End for years.</p>
+      <ul class="feed" id="sqFeed" data-r data-d="2"></ul>
+    </div>
+    <div>
+      <span class="kicker" data-r>How it works</span>
+      <div class="steps" style="grid-template-columns:minmax(0,1fr);gap:1.6rem;margin-top:1.4rem">
+        <div class="stp" style="padding:0;border:0" data-r><span class="mono">01</span><h3 style="color:#fff">Pick a square</h3><p>Choose one that means something, or take a lucky dip.</p></div>
+        <div class="stp" style="padding:0;border:0" data-r data-d="1"><span class="mono">02</span><h3 style="color:#fff">Add a name</h3><p>Yours, your family's, your business, or someone you'd like to remember.</p></div>
+        <div class="stp" style="padding:0;border:0" data-r data-d="2"><span class="mono">03</span><h3 style="color:#fff">Pay £10</h3><p>Card, Apple Pay or Google Pay, straight to the club. A certificate arrives by email.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div><span class="kicker" data-r>A present with a story</span><h2 class="split-words" style="margin-top:.8rem">Give a square <span class="serif">as a gift.</span></h2><p class="lead" style="margin-top:1rem" data-r data-d="1">For birthdays, Christmas, or the Hallam fan who has everything. They get a certificate with their square number and their name on the oldest pitch in the world.</p><div class="cta-row" style="margin-top:1.6rem" data-r data-d="2"><button class="btn b-ink" type="button" data-sqa="lucky">Pick one to give <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+    <div class="cert" style="padding:2.4rem" data-r="zoom"><span class="mono">Hallam FC · Sandygate · Est. 1860</span><b style="font-size:2.6rem">Grandad Jim</b><small>Square № 1,442 · "Shed End since 1979"</small><p class="mono" style="margin-top:1.2rem;font-size:.6rem;color:var(--muted)">This certifies that the named supporter owns one of 1,860 squares of the world's oldest football ground. <span class="ex">Example</span></p></div>
+  </div>
+  <div class="wrap"><p class="flag">£10 a square is my suggestion. If all 1,860 go, that's £18,600. It's a donation with a thank-you, not a raffle, so no gambling licence is needed. Payments would go through a Stripe account in the club's name.</p></div>
+</section>
+</main>
+<div id="foot"></div>
+<script src="hallam-fc-site.js?v=20261216"></script>
+</body>
+</html>

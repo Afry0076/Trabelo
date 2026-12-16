@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club HQ (committee demo) · Hallam FC</title>
+<meta name="description" content="Club HQ demo: update the Recovery Fund total and mark boards as sold.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06122E">
+<link rel="preload" href="fonts-hallam-fc/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-hallam-fc/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hallam-fc-site.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'%3E%3Cpath d='M32 2 60 10v28c0 18-13 30-28 36C17 68 4 56 4 38V10Z' fill='%2306122E'/%3E%3Cpath d='M32 11 51.5 16.5V38c0 13-9 21.6-19.5 26.6C21.5 59.6 12.5 51 12.5 38V16.5Z' fill='%231E4FD8'/%3E%3Cpath d='M23 21h5.5v10h7V21H41v26h-5.5V36.5h-7V47H23Z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-page="hq" data-nonext>
+<div id="top"></div>
+<main id="main">
+<section class="phero on-dark">
+  <div class="art" data-art="up"></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="hallam-fc-index.html">Home</a><span>/</span><span>Club HQ</span></nav>
+      <h1 class="h-xl split-words">Club HQ. <span class="serif">No WordPress.</span></h1>
+      <p class="lead" data-r data-d="2">This is what the committee would use. Change a number here and it updates across the whole site straight away. Try it: change the fund total, then go back to the home page.</p>
+    </div>
+    <div class="pop dark" data-r="zoom" data-d="2"><span class="kicker">In the real version</span><p style="margin-top:.7rem">A private login just for the committee. No plugins to update, nothing to break, and it works on a phone.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap hqgrid">
+    <div class="panel" data-r>
+      <span class="kicker">Recovery Fund</span>
+      <h3 style="margin-top:.6rem;font-size:1.7rem">Update the total</h3>
+      <p style="font-size:.9rem;margin-top:.4rem">Copy the figures from GoFundMe. The bar, the header and the home page all update.</p>
+      <div class="two"><label class="fld"><span>Raised (£)</span><input id="hqRaised" type="number" min="0" inputmode="numeric"></label><label class="fld"><span>Donations</span><input id="hqDonors" type="number" min="0" inputmode="numeric"></label></div>
+      <div class="cta-row" style="margin-top:1.2rem"><button class="btn b-blue" type="button" data-hq="save">Save and publish</button><a class="btn b-line" href="hallam-fc-index.html">See the home page</a></div>
+      <div class="fund" style="margin-top:1.6rem"><div class="bar"><i data-f="bar"></i></div><div class="meta"><span>Showing <b data-f="raised"></b></span><span><b data-f="pct"></b> of target</span></div></div>
+    </div>
+    <div class="panel" data-r data-d="1">
+      <span class="kicker">Ground boards</span>
+      <h3 style="margin-top:.6rem;font-size:1.7rem">Mark boards as sold</h3>
+      <p style="font-size:.9rem;margin-top:.4rem">Ticked boards show as taken on the ground map.</p>
+      <div id="hqBoards" style="margin-top:.6rem;max-height:380px;overflow:auto"></div>
+    </div>
+    <div class="panel" data-r>
+      <span class="kicker">Coming in the real version</span>
+      <ul class="ticks-l" style="margin-top:.8rem">
+        <li>Post news from your phone</li>
+        <li>Add an event date and the countdown starts</li>
+        <li>See every sponsor enquiry in one list</li>
+        <li>Upload a partner's logo to the partners wall</li>
+        <li>Download the list of square owners and Friends</li>
+      </ul>
+    </div>
+    <div class="panel" data-r data-d="1">
+      <span class="kicker">Demo</span>
+      <h3 style="margin-top:.6rem;font-size:1.7rem">Start again</h3>
+      <p style="font-size:.9rem;margin-top:.4rem">Changes are only saved in this browser. Reset to put everything back.</p>
+      <button class="btn b-line" style="margin-top:1rem" type="button" data-hq="reset">Reset the demo</button>
+    </div>
+  </div>
+</section>
+</main>
+<div id="foot"></div>
+<script src="hallam-fc-site.js?v=20261216"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boards and naming rights · Hallam FC</title>
+<meta name="description" content="Pick a board at Sandygate on an interactive map of the ground. Gold, Silver and Bronze boards, and stand naming rights.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06122E">
+<link rel="preload" href="fonts-hallam-fc/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts-hallam-fc/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hallam-fc-site.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'%3E%3Cpath d='M32 2 60 10v28c0 18-13 30-28 36C17 68 4 56 4 38V10Z' fill='%2306122E'/%3E%3Cpath d='M32 11 51.5 16.5V38c0 13-9 21.6-19.5 26.6C21.5 59.6 12.5 51 12.5 38V16.5Z' fill='%231E4FD8'/%3E%3Cpath d='M23 21h5.5v10h7V21H41v26h-5.5V36.5h-7V47H23Z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-page="boards">
+<div id="top"></div>
+<main id="main">
+<section class="phero on-dark">
+  <div class="art" data-art="shed"></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="hallam-fc-index.html">Home</a><span>/</span><span>Back Hallam</span><span>/</span><span>Boards &amp; naming rights</span></nav>
+      <h1 class="h-xl split-words">Pick your spot <span class="serif">at Sandygate.</span></h1>
+      <p class="lead" data-r data-d="2">Every board at the ground on one map. Tap a spot to see the price, what's included, and what it works out at per fan who sees it.</p>
+      <button class="psponsor" type="button" data-enquire="Page sponsor: Boards page (£250 a season, suggested)"><span class="mono">Page sponsor</span>This page could carry your name<em>Ask us</em></button>
+    </div>
+    <div class="pop dark" data-r="zoom" data-d="2">
+      <span class="kicker">12-month boards</span>
+      <ul class="lines" style="margin-top:1rem;border-color:#fff">
+        <li><span>Gold · pitchside, 2 season tickets</span><b class="v">£1,500</b></li>
+        <li><span>Silver · turnstiles, 1 season ticket</span><b class="v">£1,000</b></li>
+        <li><span>Bronze · stands, 2 hospitality days</span><b class="v">£600</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split top wl">
+      <div>
+        <div class="bp bp-pad" data-r="zoom">
+          <div class="sqwrap"><svg id="ground" viewBox="0 0 1000 620" role="group" aria-label="Map of Sandygate with sponsor boards" font-family="JetBrains Mono,monospace"></svg></div>
+          <div class="legend"><span><i style="background:#fff"></i>Gold £1,500</span><span><i style="background:#9CC2FF"></i>Silver £1,000</span><span><i style="background:#5B8CFF"></i>Bronze £600</span><span><i style="background:transparent;border:1.5px dashed #FFD98A;height:8px"></i>Naming rights</span><span><i style="background:transparent;border:1.5px dashed #fff;opacity:.5;height:8px"></i>Taken</span></div>
+        </div>
+        <p class="flag">Board positions come from the club's own descriptions: pitchside, the rear of the Shed End facing Sandygate Road, the turnstile walls and fencing, and the back of the Main Stand and Shed End. How many of each there are is a guess, and the "taken" ones are examples.</p>
+      </div>
+      <aside class="panel side" id="bPanel" aria-live="polite" data-r data-d="1"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec ink on-dark" id="naming">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="kicker" data-r>Naming rights · new idea</span><h2 class="split-words">Put your name <span class="serif">on a stand.</span></h2></div>
+      <p class="lead" data-r data-d="1">The biggest sponsorship at Sandygate. Your name on the stand itself, on this website, on tickets, in the programme and in every match report.</p>
+    </div>
+    <div class="split" id="namingCards">
+      <button class="bp" type="button" data-pick="n1" style="border:0;text-align:left;cursor:pointer;min-height:340px;display:block;width:100%" data-r="zoom"><span data-art="shed" style="position:absolute;inset:0"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:1.8rem;background:linear-gradient(180deg,transparent,rgba(6,18,46,.9))"><span class="mono" style="color:var(--sky)">Covered terrace · behind the goal</span><b style="display:block;font:800 clamp(1.8rem,3.5vw,2.6rem)/1 var(--display);letter-spacing:-.04em;color:#fff;margin-top:.5rem">The <span style="color:#FFD98A">[Your Name]</span> Shed End</b><span class="btn b-white sm" style="margin-top:1rem">See it on the map <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button class="bp" type="button" data-pick="n2" style="border:0;text-align:left;cursor:pointer;min-height:340px;display:block;width:100%" data-r="zoom" data-d="1"><span data-art="suite" style="position:absolute;inset:0"></span><span style="position:absolute;left:0;right:0;bottom:0;padding:1.8rem;background:linear-gradient(180deg,transparent,rgba(6,18,46,.9))"><span class="mono" style="color:var(--sky)">250 seats · along the touchline</span><b style="display:block;font:800 clamp(1.8rem,3.5vw,2.6rem)/1 var(--display);letter-spacing:-.04em;color:#fff;margin-top:.5rem">The <span style="color:#FFD98A">[Your Name]</span> Main Stand</b><span class="btn b-white sm" style="margin-top:1rem">See it on the map <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+    </div>
+    <p class="flag" style="background:rgba(255,255,255,.06);color:#C9D6F2">Naming rights aren't on the current price list. Clubs at this level usually sell them for 2 to 3 years at a time, and they often bring in more than all the boards together. Worth a conversation with your biggest local firms.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split top">
+    <div><span class="kicker" data-r>Good to know</span><h2 class="split-words" style="margin-top:.8rem">Board <span class="serif">questions.</span></h2></div>
+    <div class="faq" data-r data-d="1">
+      <details open><summary>How long does a board stay up?</summary><p>12 months from when it goes up. You get first refusal to renew.</p></details>
+      <details><summary>Who makes the board?</summary><p>Send the club your logo and the commercial team will sort the rest. Size and whether artwork costs extra are things to confirm with the club.</p></details>
+      <details><summary>Can I see the spot first?</summary><p>Of course. Come down to Sandygate and the commercial team will walk you round.</p></details>
+      <details><summary>Do I pay now?</summary><p>No. Reserving a spot sends your details to the club, who'll come back to you with an invoice.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<div id="foot"></div>
+<script src="hallam-fc-site.js?v=20261216"></script>
+</body>
+</html>
