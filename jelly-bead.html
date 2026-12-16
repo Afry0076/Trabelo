@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelly Bead: a free website demo, made for Karla | Trabelo</title>
+<meta name="description" content="A free working demo for Jelly Bead, Abbeydale Road: find a party by age, plan and price it, book through your own Jotform, and update it all yourself. By Trabelo, Sheffield.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FA6A9C">
+<meta property="og:title" content="Jelly Bead: a free website demo">
+<meta property="og:description" content="Find a party in two taps, plan and price it, book through your own Jotform. Made for Karla by Trabelo.">
+<meta property="og:image" content="jelly-bead-photos/shop.webp">
+<link rel="icon" href="jelly-bead-photos/logo-512.png">
+<link rel="preload" href="fonts-jelly-bead/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fredoka';font-weight:400 700;font-display:swap;src:url(fonts-jelly-bead/fredoka-latin.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:400 700;font-display:swap;src:url(fonts-jelly-bead/inter-latin.woff2) format('woff2');}
+@font-face{font-family:'Caveat';font-weight:500 700;font-display:swap;src:url(fonts-jelly-bead/caveat-latin.woff2) format('woff2');}
+@font-face{font-family:'Fredoka Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:104.5%;ascent-override:93%;descent-override:22%;line-gap-override:0%;}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:107%;ascent-override:90.55%;descent-override:22.55%;line-gap-override:0%;}
+:root{--pink:#FA6A9C;--pink-d:#D6246E;--blush:#FFF0F5;--ink:#3A1035;--body:#5B3A55;--muted:#8A6C84;--line:#F2D9E4;--lilac:#C9B6F2;--mint:#9EE2C4;--butter:#FFE39A;--sky:#A9DAF5;--peach:#FFC6A8;
+--display:'Fredoka','Fredoka Fallback',Arial,sans-serif;--sans:'Inter','Inter Fallback',system-ui,sans-serif;--hand:'Caveat',cursive;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--sans);color:var(--body);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;position:relative;isolation:isolate;background:#FFF7FA;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 95% -5%,#FFC9DD,transparent 60%),radial-gradient(800px 600px at -5% 105%,#E7DBFF,transparent 60%),radial-gradient(600px 500px at 50% 60%,#FFF1D6,transparent 70%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;opacity:.55;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M20 30l14 6' stroke='%23FA6A9C'/%3E%3Cpath d='M150 20l6 14' stroke='%23C9B6F2'/%3E%3Cpath d='M90 90l14-4' stroke='%239EE2C4'/%3E%3Cpath d='M190 120l-6 13' stroke='%23FFE39A'/%3E%3Cpath d='M40 170l13 6' stroke='%23A9DAF5'/%3E%3Cpath d='M120 190l14-5' stroke='%23FA6A9C'/%3E%3C/g%3E%3C/svg%3E");}
+a{color:inherit;}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px;}
+.wrap{max-width:1000px;margin:0 auto;padding:2.6rem 1.5rem 4rem;width:100%;flex:1;}
+.brand{display:flex;align-items:center;gap:.6rem;margin-bottom:2.4rem;font-size:.8rem;color:var(--muted);font-weight:600;}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);}
+.label{display:inline-flex;align-items:center;gap:.6rem;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.35rem .9rem .35rem .4rem;font-weight:700;font-size:.82rem;color:var(--ink);box-shadow:0 3px 0 var(--ink);}
+.label img{width:30px;height:30px;}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.4rem;align-items:center;}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);}}
+h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2.4rem,6.4vw,4.3rem);line-height:1.02;letter-spacing:-.015em;margin-top:1.4rem;}
+h1 em{font-style:normal;color:var(--pink-d);position:relative;white-space:nowrap;}
+h1 em::after{content:'';position:absolute;left:0;right:0;bottom:-.08em;height:.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q12 0 25 6 T50 6 T75 6 T100 6' fill='none' stroke='%23FA6A9C' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;}
+.lead{font-size:1.1rem;margin-top:1.3rem;max-width:58ch;}
+.lead b{color:var(--ink);}
+.hello{font-family:var(--hand);font-size:1.55rem;color:var(--pink-d);margin-top:.9rem;transform:rotate(-1.5deg);display:inline-block;}
+.shop{position:relative;justify-self:center;width:min(300px,80%);}
+.shop .fr{border:3px solid var(--ink);border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 8px 0 var(--ink);aspect-ratio:4/5;background:var(--pink);}
+.shop img{width:100%;height:100%;object-fit:cover;display:block;}
+.stk{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:.4rem .75rem;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);box-shadow:0 3px 0 var(--ink);white-space:nowrap;}
+.stk.a{left:-18%;top:12%;transform:rotate(-6deg);background:var(--butter);}
+.stk.b{right:-14%;bottom:14%;transform:rotate(5deg);background:var(--mint);}
+@media(max-width:820px){.shop{width:min(260px,70%);margin-top:.5rem;}.stk.a{left:-12%;}.stk.b{right:-10%;}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:2.6rem 0 .7rem;}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.stat{background:#fff;border:2px solid var(--line);border-radius:20px;padding:1.1rem .9rem;text-align:center;}
+.stat b{display:block;font-family:var(--display);font-weight:600;font-size:2.3rem;line-height:1;color:var(--pink-d);}
+.stat span{display:block;font-size:.78rem;font-weight:600;color:var(--body);margin-top:.4rem;line-height:1.35;}
+.note{font-size:.78rem;color:var(--muted);}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:2.4rem;}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr);}}
+.opt{border:2.5px solid var(--ink);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:var(--body);position:relative;overflow:hidden;box-shadow:0 6px 0 var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;}
+.opt:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 10px 0 var(--ink);}
+.opt::after{content:'';position:absolute;width:170px;height:170px;border-radius:50%;right:-55px;bottom:-75px;background:var(--c);opacity:.45;}
+.opt small{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-d);}
+.opt h2{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.05;color:var(--ink);}
+.opt p{font-size:.94rem;flex:1;position:relative;z-index:1;}
+.opt .go{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);position:relative;z-index:1;}
+.opt.c1{background:#fff;--c:var(--pink);}
+.opt.c2{background:#FFE8F1;--c:var(--lilac);}
+.opt.c3{background:#E8F8F0;--c:var(--mint);}
+.opt.c4{background:#FFF6DC;--c:var(--peach);}
+.feat{margin-top:2.6rem;background:#fff;border:2px solid var(--line);border-radius:26px;overflow:hidden;}
+.feat h3{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);padding:1.1rem 1.4rem;border-bottom:2px solid var(--line);}
+.feat ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:700px){.feat ul{grid-template-columns:minmax(0,1fr);}}
+.feat li{padding:1.05rem 1.4rem 1.05rem 3.3rem;border-bottom:1px solid var(--line);font-size:.92rem;position:relative;}
+.feat li .e{position:absolute;left:1.2rem;top:1rem;font-size:1.3rem;}
+.feat li:nth-child(odd){border-right:1px solid var(--line);}
+@media(max-width:700px){.feat li:nth-child(odd){border-right:none;}}
+.feat li b{display:block;color:var(--ink);font-size:.97rem;margin-bottom:.1rem;}
+.price{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;}
+@media(max-width:700px){.price{grid-template-columns:minmax(0,1fr);}}
+.pt{background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:1.3rem 1.4rem;position:relative;}
+.pt.rec{background:#FFE8F1;box-shadow:0 5px 0 var(--ink);}
+.pt .fl{position:absolute;top:-13px;right:1rem;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:.1rem .7rem;font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--ink);}
+.pt b{font-family:var(--display);font-weight:600;font-size:2.2rem;color:var(--ink);line-height:1;}
+.pt h4{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink);}
+.pt p{font-size:.9rem;margin-top:.4rem;}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.6rem;}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr);}}
+.fact{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;}
+.fact b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:.15rem;}
+.fact span{font-size:.88rem;}
+.note-box{margin-top:2.2rem;border:2px dashed var(--pink);background:#fff;border-radius:22px;padding:1.4rem 1.6rem;font-size:.93rem;}
+.note-box b{color:var(--ink);}
+.note-box p+p{margin-top:.7rem;}
+.wa{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;background:#25D366;color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.05rem;text-decoration:none;border:2.5px solid var(--ink);border-radius:999px;padding:.7rem 1.3rem;box-shadow:0 4px 0 var(--ink);}
+footer{border-top:2px solid var(--line);padding:1.4rem 0;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.6);}
+footer .wrap{padding:0 1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;flex:none;}
+footer a{color:var(--ink);}
+@media(prefers-reduced-motion:reduce){.opt{transition:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>Trabelo</b><span>· Fixed-price websites · Sheffield</span></div>
+  <div class="top">
+    <div>
+      <span class="label"><img src="jelly-bead-photos/logo.webp" alt="" width="30" height="30">Made for Karla · 363 Abbeydale Road</span>
+      <h1>More parties booked, <em>still pure Jelly Bead.</em></h1>
+      <p class="lead">You asked how I'd <b>improve the customer journey, increase bookings and keep your brand</b>. Rather than tell you, I built it. It's a working demo of a new Jelly Bead website: your pink, your parties, your real prices and reviews, with booking right in front of every parent. It's free to look at, and you don't owe me anything.</p>
+      <span class="hello">Try it on your phone too ✨</span>
+    </div>
+    <div class="shop"><div class="fr"><img src="jelly-bead-photos/shop.webp" alt="The pink Jelly Bead shopfront on Abbeydale Road" width="620" height="775"></div><span class="stk a">🎂 Ages 3–16</span><span class="stk b">🥂 + grown-ups</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>53</b><span>parties, filtered by age, interest &amp; activity</span></div>
+    <div class="stat"><b>2</b><span>taps to find the right party</span></div>
+    <div class="stat"><b>0</b><span>retyping: your Jotform arrives filled in</span></div>
+    <div class="stat"><b>£0</b><span>monthly fees, and you edit it yourself</span></div>
+  </div>
+  <p class="note">Every party, price, policy and review comes from your website, Facebook page and Google listing, checked 15 December 2026.</p>
+
+  <div class="cards">
+    <a href="jelly-bead-index.html" class="opt c1"><small>Start here</small><h2>The new website</h2><p>A two-tap party finder, live free dates, the Christmas countdown, "why parents love us" and your reviews. Karla's welcome message pops up just like now.</p><span class="go">Open the demo →</span></a>
+    <a href="jelly-bead-index.html#book" class="opt c2"><small>Try it</small><h2>Plan &amp; book a party</h2><p>Pick a party and a free Saturday, add pizza and party bags, and watch the price build. Try the code CHRISTMAS. Then see your own Jotform open, already filled in.</p><span class="go">Plan a party →</span></a>
+    <a href="jelly-bead-index.html#hq" class="opt c3"><small>Your side</small><h2>Jelly Bead HQ</h2><p>Change the offer banner, any price, the themes or the weekend availability from your phone. Then go back to the site and see it changed everywhere.</p><span class="go">Open HQ →</span></a>
+    <a href="jelly-bead-audit.html" class="opt c4"><small>The honest bit</small><h2>Website check-up</h2><p>Google's own scores for your current site, the eight things holding bookings back, your list ticked off point by point, and the two prices.</p><span class="go">Read the check-up →</span></a>
+  </div>
+
+  <div class="feat">
+    <h3>Your list, built in</h3>
+    <ul>
+      <li><span class="e">🎀</span><b>Playful, unique, unmistakably yours</b>Your logo, shopfront and pink, with slime-drip edges and sticker cards. Not a template.</li>
+      <li><span class="e">📱</span><b>Made for phones</b>An app-style bottom bar: Parties, Grown-ups, Book and Chat, always one thumb away.</li>
+      <li><span class="e">🎈</span><b>By age, interest and activity</b>One Parties page with three filters, instead of around 40 separate pages.</li>
+      <li><span class="e">📅</span><b>Browse → book, no dead ends</b>"Book" on every screen, free dates shown, and your Jotform filled in for them.</li>
+      <li><span class="e">🔎</span><b>Found on Google</b>A proper title on every page, business details Google can read, and your address matching everywhere.</li>
+      <li><span class="e">✏️</span><b>Update it yourself</b>Offers, prices, themes and availability, from your phone, live in about a minute.</li>
+      <li><span class="e">🧾</span><b>Jotform &amp; Analytics kept</b>Same form, same deposits. Analytics loads only after cookies are accepted.</li>
+      <li><span class="e">🥂</span><b>Grown-ups welcome</b>A Kids / Grown-ups switch with a leopard-print night look, inspired by your own posters.</li>
+    </ul>
+  </div>
+
+  <div class="price">
+    <div class="pt"><h4>Starter</h4><b>£395</b><p>Everything on your list, including editing it yourself. 5 pages. No deposit; pay when it's finished and you're happy.</p></div>
+    <div class="pt rec"><span class="fl">I recommend</span><h4>Business</h4><b>£795</b><p>Everything in Starter plus the full <b>Party Planner</b> (live calendar, live price, promo codes, share-the-plan), <b>booking insights</b>, and a Google-ready page for every party.</p></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>Free to look</b><span>No deposit, no card, no obligation.</span></div>
+    <div class="fact"><b>Nothing is live</b><span>jellybead.co.uk is untouched. This sits on my link only.</span></div>
+    <div class="fact"><b>Not for you? Say so</b><span>That's genuinely the end of it. No chasing.</span></div>
+  </div>
+
+  <div class="note-box">
+    <p><b>A few things to know while you look.</b> Where I didn't know something, or two of your pages disagreed (a couple of prices, for example), there's a small pink dashed note instead of a guess. The calendar, the Christmas places left and the advent offer use <b>sample data</b> so you can see how they'd work.</p>
+    <p>Anything you change in HQ or plan in the demo is saved in your own browser only, so nobody else sees it. There's a "Reset demo" button in HQ.</p>
+    <p>Both prices are one-off, with <b>no monthly fees</b>: hosting is free on Cloudflare, in your name. If you'd ever rather I made changes for you, that's an optional £30 a month.</p>
+    <a class="wa" href="https://wa.me/447368593511?text=Hi%20Aidan%2C%20it%27s%20Karla%20from%20Jelly%20Bead%20%E2%80%94%20I%27ve%20had%20a%20look%20at%20the%20demo" target="_blank" rel="noopener">💬 Tell me what you think</a>
+  </div>
+</div>
+<footer><div class="wrap"><span>Built by Aidan at <a href="https://trabelo.com" target="_blank" rel="noopener">Trabelo</a> · Sheffield</span><span><a href="mailto:aidan@trabelo.com">aidan@trabelo.com</a></span></div></footer>
+</body>
+</html>

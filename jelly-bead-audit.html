@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelly Bead: website check-up &amp; proposal | Trabelo</title>
+<meta name="description" content="A free, honest check-up of jellybead.co.uk with Google's own scores, and how the new demo turns more visitors into party bookings. Prepared by Trabelo, Sheffield.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FA6A9C">
+<link rel="icon" href="jelly-bead-photos/logo-512.png">
+<link rel="preload" href="fonts-jelly-bead/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fredoka';font-weight:400 700;font-display:swap;src:url(fonts-jelly-bead/fredoka-latin.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:400 700;font-display:swap;src:url(fonts-jelly-bead/inter-latin.woff2) format('woff2');}
+@font-face{font-family:'Fredoka Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:104.5%;ascent-override:93%;descent-override:22%;line-gap-override:0%;}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:107%;ascent-override:90.55%;descent-override:22.55%;line-gap-override:0%;}
+:root{--pink:#FA6A9C;--pink-d:#D6246E;--blush:#FFF0F5;--ink:#3A1035;--body:#5B3A55;--muted:#8A6C84;--line:#F2D9E4;--lilac:#C9B6F2;--mint:#9EE2C4;--mint-d:#127A55;--butter:#FFE39A;--sky:#A9DAF5;--red:#D23A3A;--amber:#B86A00;
+--display:'Fredoka','Fredoka Fallback',Arial,sans-serif;--sans:'Inter','Inter Fallback',system-ui,sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--body);background:#FFFBFD;line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:var(--pink-d);}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px;}
+h1,h2,h3{font-family:var(--display);color:var(--ink);line-height:1.08;font-weight:600;letter-spacing:-.01em;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.4rem;}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,251,253,.94);border-bottom:1px solid var(--line);}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px;}
+.top .br{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--muted);}
+.top .br b{font-family:var(--display);font-size:1.15rem;color:var(--ink);}
+.top nav{display:flex;gap:.35rem;}
+.top nav a{font-weight:600;font-size:.85rem;text-decoration:none;color:var(--ink);padding:.45rem .8rem;border-radius:999px;}
+.top nav a.on{background:var(--ink);color:#fff;}
+@media(max-width:620px){.top .br span{display:none;}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--display);font-weight:600;font-size:1.05rem;background:var(--pink-d);color:#fff;text-decoration:none;border:2.5px solid var(--ink);border-radius:999px;padding:.8rem 1.5rem;box-shadow:0 4px 0 var(--ink);transition:transform .15s;}
+.btn:hover{transform:translateY(-2px);}
+.btn.alt{background:#fff;color:var(--ink);}
+.btn.wa{background:#25D366;color:var(--ink);}
+header.hero{padding:3.5rem 0 2.5rem;background:radial-gradient(700px 400px at 90% 0%,#FFD6E5,transparent 70%),radial-gradient(600px 400px at 0% 100%,#EFE6FF,transparent 70%);}
+.kick{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-d);}
+.kick img{width:38px;height:38px;}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);margin:1rem 0 1rem;max-width:18ch;}
+.hero h1 em{font-style:normal;color:var(--pink-d);}
+.lead{font-size:1.12rem;max-width:62ch;}
+.lead b{color:var(--ink);}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.2rem;}
+@media(max-width:760px){.scores{grid-template-columns:minmax(0,1fr);}}
+.sc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:1.2rem 1.3rem;}
+.sc h3{font-size:1.05rem;margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:baseline;}
+.sc h3 small{font-family:var(--sans);font-weight:500;font-size:.75rem;color:var(--muted);}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center;}
+.ring{--v:50;--c:var(--amber);width:68px;height:68px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),#F5E9EF 0);display:grid;place-items:center;}
+.ring b{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;color:var(--ink);}
+.ring.g{--c:#17A86B;}.ring.r{--c:var(--red);}
+.rings span{display:block;font-size:.72rem;font-weight:600;margin-top:.35rem;}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:1rem;}
+@media(max-width:760px){.big{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.big div{background:var(--ink);color:#fff;border-radius:20px;padding:1.1rem 1rem;}
+.big b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;color:var(--butter);}
+.big span{font-size:.82rem;opacity:.85;display:block;margin-top:.35rem;line-height:1.4;}
+.src{font-size:.78rem;color:var(--muted);margin-top:.8rem;}
+section{padding:3.2rem 0;}
+section.alt{background:var(--blush);}
+.sh{max-width:64ch;margin-bottom:1.8rem;}
+.sh .kick{margin-bottom:.5rem;}
+.sh h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem;}
+.good{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+@media(max-width:820px){.good{grid-template-columns:minmax(0,1fr);}}
+.good div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;font-size:.93rem;}
+.good b{display:block;color:var(--ink);font-family:var(--display);font-size:1.1rem;font-weight:600;margin-bottom:.2rem;}
+.find{counter-reset:f;display:grid;gap:1rem;}
+.f{background:#fff;border:2px solid var(--line);border-radius:22px;padding:1.4rem 1.5rem 1.4rem 4.4rem;position:relative;}
+.f::before{counter-increment:f;content:counter(f);position:absolute;left:1.3rem;top:1.3rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--pink);color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.15rem;display:grid;place-items:center;border:2px solid var(--ink);}
+.f h3{font-size:1.3rem;margin-bottom:.4rem;}
+.f .sev{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;margin-left:.4rem;vertical-align:middle;}
+.sev.hi{background:#FFE0E0;color:#A11F1F;}.sev.md{background:#FFF0CC;color:#7A4A00;}
+.f p{font-size:.95rem;}
+.f p+p{margin-top:.5rem;}
+.f ul{margin:.5rem 0 0 1.1rem;font-size:.93rem;}
+.f .fix{margin-top:.8rem;background:#E9FBF2;border-radius:14px;padding:.75rem 1rem;font-size:.9rem;color:#0E4F38;}
+.f .fix b{color:#0B3D2B;}
+@media(max-width:560px){.f{padding:4rem 1.2rem 1.3rem;}.f::before{top:1.1rem;left:1.2rem;}}
+.tbl-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:20px;background:#fff;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px;}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-family:var(--display);font-weight:600;color:var(--ink);background:#FFF6FA;font-size:.95rem;}
+td:first-child{color:var(--ink);font-weight:600;width:28%;}
+td.t{text-align:center;white-space:nowrap;font-weight:700;}
+.y{color:var(--mint-d);}.p{color:var(--pink-d);}
+tr:last-child td{border-bottom:0;}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start;}
+@media(max-width:820px){.tiers{grid-template-columns:minmax(0,1fr);}}
+.tier{background:#fff;border:2.5px solid var(--ink);border-radius:26px;padding:1.6rem;box-shadow:0 6px 0 var(--ink);position:relative;}
+.tier.rec{background:linear-gradient(180deg,#FFE8F1,#fff 40%);}
+.tier .flag{position:absolute;top:-14px;right:1.2rem;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:.2rem .8rem;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);}
+.tier h3{font-size:1.5rem;}
+.tier .pr{font-family:var(--display);font-size:3rem;color:var(--ink);line-height:1;margin:.6rem 0 .2rem;}
+.tier .pr small{font-size:1rem;color:var(--muted);font-family:var(--sans);}
+.tier .pay{font-size:.88rem;color:var(--body);margin-bottom:1rem;}
+.tier ul{list-style:none;display:grid;gap:.45rem;font-size:.93rem;}
+.tier li{padding-left:1.6rem;position:relative;}
+.tier li::before{content:'✓';position:absolute;left:0;top:0;color:var(--mint-d);font-weight:800;}
+.tier li.plus::before{content:'★';color:var(--pink-d);}
+.tier li b{color:var(--ink);}
+.tier .k{margin:1.1rem 0 .5rem;font-family:var(--display);font-weight:600;color:var(--ink);}
+.both{margin-top:1.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+@media(max-width:820px){.both{grid-template-columns:minmax(0,1fr);}}
+.both div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1rem 1.1rem;font-size:.9rem;}
+.both b{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.05rem;}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;counter-reset:h;}
+@media(max-width:820px){.how{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr);}}
+.how div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1.1rem;font-size:.9rem;}
+.how div::before{counter-increment:h;content:counter(h);display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--lilac);font-family:var(--display);font-weight:600;color:var(--ink);margin-bottom:.5rem;}
+.how b{display:block;color:var(--ink);margin-bottom:.15rem;}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:1.2rem;}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);}}
+.box{background:#fff;border:2px solid var(--line);border-radius:20px;padding:1.3rem 1.4rem;}
+.box h3{font-size:1.2rem;margin-bottom:.6rem;}
+.box ul,.box ol{margin-left:1.15rem;font-size:.93rem;display:grid;gap:.35rem;}
+.box li b{color:var(--ink);}
+.steps{list-style:none;display:grid;gap:.6rem;counter-reset:s;}
+.steps li{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.9rem 1rem .9rem 3.4rem;position:relative;font-size:.93rem;}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:1rem;top:.85rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;}
+.steps li b{color:var(--ink);}
+.steps .who{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.1rem .5rem;border-radius:999px;background:var(--blush);color:var(--pink-d);margin-left:.3rem;}
+.note{border:2px dashed var(--pink);border-radius:18px;padding:1rem 1.2rem;font-size:.92rem;background:#fff;margin-top:1.2rem;}
+.note b{color:var(--ink);}
+.cta{background:var(--ink);color:#F7E6F0;border-radius:30px;padding:2.4rem 2rem;text-align:center;}
+.cta h2{color:#fff;font-size:clamp(1.9rem,4.5vw,2.8rem);}
+.cta p{max-width:56ch;margin:.8rem auto 1.4rem;}
+.cta .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+.cta .btn{box-shadow:0 4px 0 #000;}
+footer{padding:2rem 0 3rem;font-size:.82rem;color:var(--muted);}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="br"><b>Trabelo</b><span>· prepared for Karla at Jelly Bead</span></div><nav><a href="jelly-bead.html">Start</a><a href="jelly-bead-index.html">Demo</a><a class="on" href="jelly-bead-audit.html">Check-up</a></nav></div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kick"><img src="jelly-bead-photos/logo.webp" alt="" width="38" height="38">Website check-up · 15 December 2026</span>
+  <h1>Lots of parents love Jelly Bead. <em>Your website makes them work for it.</em></h1>
+  <p class="lead">You asked how I'd <b>improve the customer journey, increase party bookings and keep your brand identity</b>. This is the honest answer: what Google's own tests say about jellybead.co.uk today, what's getting between a parent and a booking, and how the demo fixes each one. You've clearly put a lot of love into the site, so I've started with what's already working.</p>
+
+  <div class="scores">
+    <div class="sc"><h3>📱 On a phone <small>Google PageSpeed, mobile</small></h3><div class="rings">
+      <div><div class="ring" style="--v:61"><b>61</b></div><span>Speed</span></div>
+      <div><div class="ring" style="--v:74"><b>74</b></div><span>Accessibility</span></div>
+      <div><div class="ring g" style="--v:96"><b>96</b></div><span>Best practice</span></div>
+      <div><div class="ring" style="--v:83"><b>83</b></div><span>SEO</span></div></div></div>
+    <div class="sc"><h3>💻 On a laptop <small>Google PageSpeed, desktop</small></h3><div class="rings">
+      <div><div class="ring" style="--v:70"><b>70</b></div><span>Speed</span></div>
+      <div><div class="ring" style="--v:79"><b>79</b></div><span>Accessibility</span></div>
+      <div><div class="ring g" style="--v:100"><b>100</b></div><span>Best practice</span></div>
+      <div><div class="ring" style="--v:83"><b>83</b></div><span>SEO</span></div></div></div>
+  </div>
+  <div class="big">
+    <div><b>12.3s</b><span>before the main picture shows on a phone (Google's target: 2.5s)</span></div>
+    <div><b>13 MB</b><span>to load the homepage, about 10 MB of it in oversized images</span></div>
+    <div><b>~67</b><span>separate pages, with 11 items in the top menu</span></div>
+    <div><b>~40</b><span>pages sharing exactly the same Google title</span></div>
+  </div>
+  <p class="src">Scores from Google PageSpeed Insights (Lighthouse), run on jellybead.co.uk on 15 December 2026. Page counts come from going through the site by hand. Scores move a little between runs, but these problems don't.</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="sh"><span class="kick">The good bit</span><h2>What's already working</h2><p>None of this should be lost, and in the demo none of it is.</p></div>
+  <div class="good">
+    <div><b>A brand people remember</b>The pink shopfront, the logo, the "magic" voice. It's warm and it's yours, not a template.</div>
+    <div><b>Reviews to be proud of</b>4.8★ from 64 Google reviews and 98% recommend on Facebook (65 reviews). "Stress-free" comes up again and again.</div>
+    <div><b>A huge range</b>50+ parties for ages 3 to 16, plus the new grown-up workshops. Nobody else in Sheffield comes close.</div>
+    <div><b>Real prices on show</b>Most parties show a clear price for 8 children and an extra-child price. Plenty of competitors hide theirs.</div>
+    <div><b>Online booking with deposits</b>Your Jotform takes the £100 deposit or full payment already. The demo keeps it and feeds it better.</div>
+    <div><b>Lovely ideas</b>The advent calendar, Little Stars, the "pay in full" sweeteners. They just need a clearer stage.</div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sh"><span class="kick">What's holding bookings back</span><h2>Eight things I'd fix</h2><p>In order of how much I think each one is costing you in bookings. Every one is fixed in the demo.</p></div>
+  <div class="find">
+    <div class="f"><h3>The site is slow on phones <span class="sev hi">Big impact</span></h3>
+      <p>Most parents look on their phone, often in a spare five minutes. On a phone, Google measured <b>12.3 seconds</b> before the main picture appears and <b>25 seconds</b> before the page fully responds. The homepage weighs <b>13 MB</b>, about the same as three or four songs. One picture alone is 1.9 MB, and a Christmas shop-window picture is 1.8 MB.</p>
+      <p>Your pictures are also set to be re-downloaded every 60 seconds instead of being remembered, so even returning visitors wait again.</p>
+      <div class="fix"><b>In the demo:</b> the same photos, resized and compressed (all 51 photos together come to about 2.5 MB, and a page only loads the ones on screen), fonts served from your own site, and nothing loading until it's needed. It's built to load in about a second on a phone.</div></div>
+    <div class="f"><h3>It asks for the visitor's location the moment it opens <span class="sev hi">Big impact</span></h3>
+      <p>Google's phone test flagged that the site <b>requests the visitor's location as soon as the page loads</b>. That comes from a script added by the site builder or a plug-in, not from anything you wrote. To a parent, a "jellybead.co.uk wants to know your location" pop-up on a children's party site is off-putting, and it's the one thing stopping a perfect best-practice score.</p>
+      <div class="fix"><b>In the demo:</b> nothing is asked for. The only pop-ups are your welcome message and a cookie choice.</div></div>
+    <div class="f"><h3>Too many pages to find the right party <span class="sev hi">Big impact</span></h3>
+      <p>Parties are spread across roughly 67 pages: some by age, some by type, plus separate pages for each theme. A parent with an 8-year-old who loves animals has to open page after page to compare. The top menu has 11 items, and on a phone it's a long list.</p>
+      <div class="fix"><b>In the demo:</b> one Parties page with three filters at once: <b>age they're turning, what they love, and the activity</b>. Two taps on the home page ("turning 7, loves slime") gives you "9 parties match". A heart shortlist can be sent to the other parent on WhatsApp.</div></div>
+    <div class="f"><h3>The booking page is a form with no help <span class="sev hi">Big impact</span></h3>
+      <p>"Book a party" opens a long form. The parent has to remember the party name, work out the price in their head, guess a date with no idea what's free, then type it all in. That's where many people give up and say "I'll do it later".</p>
+      <div class="fix"><b>In the demo:</b> a big "Book a party" button on every screen. Every party has "Plan &amp; book this party". You see the price as you go and the free dates, and <b>your own Jotform opens already filled in</b>. I tested it on your real form: party, date, time slot, food, number of children, payment choice and promo code all fill themselves in.</div></div>
+    <div class="f"><h3>Google sees lots of pages that look the same <span class="sev md">Medium</span></h3>
+      <p>Around 40 pages share exactly the same title, <i>"JELLY BEAD - MAGICAL KIDS SLIME AND CRAFT PARTIES"</i>. About 25 share the same old description, which still mentions a <b>£17 slime workshop + pizza</b>, "3 fab slimes" and two phone numbers that aren't your current 07361 488128. Many pages have no main heading, and lots of images have no description. Google can't tell your Dinosaur party from your Spa party, so neither gets found.</p>
+      <div class="fix"><b>In the demo:</b> every page and every party has its own title ("Dinosaur World Party · Ages 5+ · Sheffield"), plus business details in the format Google reads: address, phone, opening area and reviews.</div></div>
+    <div class="f"><h3>Your details don't match everywhere <span class="sev md">Medium</span></h3>
+      <ul><li>Facebook says <b>361</b> Abbeydale Road. Google and your website say <b>363</b>.</li><li>Facebook lists your hours as "Always open".</li><li>Your Google listing links to the old <b>http://www.</b> address.</li><li>The About page says "nearly nine years ago", while the banner celebrates 10 years.</li></ul>
+      <p style="margin-top:.5rem">Google trusts businesses whose name, address and phone match everywhere, and ranks them higher on Maps for "kids party Sheffield".</p>
+      <div class="fix"><b>Part of the job:</b> I'll give you a short list of exactly what to change on Facebook and your Google Business Profile, or do it with you.</div></div>
+    <div class="f"><h3>Prices don't always agree <span class="sev md">Medium</span></h3>
+      <p>A few parties show different prices on different pages, for example <b>Tiny Slime £230 vs £250</b>, <b>Superhero £240 vs £270</b>, <b>Wings &amp; Wands £260 vs £270</b>, and the Sparkle &amp; Shine extra-child price (£29 vs £24). A few parties have no price at all. That's what happens when one price is typed onto five pages.</p>
+      <div class="fix"><b>In the demo:</b> every price is stored once in HQ and shown everywhere from there. I've flagged each conflict with a pink dashed "Note for Karla" box rather than guessing which price is right.</div></div>
+    <div class="f"><h3>Grown-ups don't have a home yet <span class="sev md">Medium</span></h3>
+      <p>Your new adult workshops (disco balls, gin glasses, needle-felting, pottery) are great, but they sit inside a site built for 6-year-olds. A hen-do organiser landing on unicorn slime is likely to leave.</p>
+      <div class="fix"><b>In the demo:</b> a <b>Kids / Grown-ups</b> switch in the header. The grown-up side keeps your logo and pink but switches to a leopard-print night look, inspired by your own posters. Pick the occasion (hen, birthday, team social), see the workshops, and get a group price.</div></div>
+  </div>
+  <p class="src" style="margin-top:1.2rem">Also spotted: the Christmas Workshops page is empty, two pages are password-protected, the page language isn't set (screen readers guess), and some text is too pale to read easily. All small, and all fixed in the rebuild.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><span class="kick">Your list</span><h2>Everything you asked for, and where to see it</h2><p>Your message listed exactly what you wanted. Here's each point and where it is in the demo. <b>Everything on your list is in the £395 version.</b> The £795 version adds a more powerful booking engine on top.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>You asked for</th><th>What I built</th><th style="text-align:center">£395</th><th style="text-align:center">£795</th></tr></thead>
+    <tbody>
+      <tr><td>A strong, playful identity: creative, independent, not generic</td><td>Your pink and white, your real logo and shopfront, rounded type to match the logo, slime-drip edges, sticker-style cards. Playful, but tidy enough for parents.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>A really good mobile experience</td><td>Built for phones first. A bottom bar keeps Parties, Grown-ups, Book and Chat one thumb away, with big tap targets and swipeable filters.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>Easy navigation by age, interest and activity</td><td>One Parties page with three filters, a two-tap finder on the home page, and search. It replaces around 40 separate party pages.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>A clear journey from browsing to booking</td><td><b>£395:</b> "Book this party" on every party, next free dates on the home page, and your Jotform opens with the party already picked.<br><b>£795:</b> the full Party Planner (below).</td><td class="t y">✓</td><td class="t y">✓ ★</td></tr>
+      <tr><td>Strong local SEO and Google visibility</td><td>Unique titles and descriptions, business details Google can read, fast pages, address made consistent, Google Business Profile tidied. <b>£795</b> also gives every party its own page on Google.</td><td class="t y">✓</td><td class="t y">✓ ★</td></tr>
+      <tr><td>Update offers, prices, themes and availability yourself</td><td>Your private HQ: the offer banner and promo code, every price, show/hide a party, themes (with 🔥 trending), free/held/booked dates and grown-up prices. Works on your phone.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>Keep the Jotform booking system and Google Analytics</td><td>Bookings still arrive through your Jotform, deposits and all. Analytics (G-TPRQPMZS3Y) is kept and only loads after a visitor accepts cookies.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>Appeal to grown-ups without losing the core identity</td><td>Kids / Grown-ups switch, a dedicated grown-ups page with an occasion picker, group price calculator and enquiry button.</td><td class="t y">✓</td><td class="t y">✓</td></tr>
+      <tr><td>The main goal: more bookings</td><td>Booking button always visible, live free dates, your welcome message, a shortlist to send to the other parent, a Christmas countdown and advent doors.</td><td class="t y">✓</td><td class="t p">✓ + Planner &amp; insights</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="alt" id="price"><div class="wrap">
+  <div class="sh"><span class="kick">Fixed prices</span><h2>Two ways to do it</h2><p>Both are one-off prices with <b>no monthly fees</b>. Both include your HQ editing panel, which is normally a £150 extra. I recommend the £795 version, but the £395 version covers everything you asked for.</p></div>
+  <div class="tiers">
+    <div class="tier">
+      <h3>Starter</h3>
+      <div class="pr">£395 <small>one-off</small></div>
+      <p class="pay"><b>No deposit.</b> You pay when it's finished and you're happy.</p>
+      <ul>
+        <li><b>5 pages:</b> Home, Parties (with every party's details), Grown-ups, Book, and Info (about, reviews, FAQ, visit)</li>
+        <li>Your brand, rebuilt mobile-first, and fast</li>
+        <li>Find a party by age, interest and activity</li>
+        <li>"Book this party" opens your Jotform with the party picked</li>
+        <li>Next free dates on the home page</li>
+        <li><b>HQ:</b> edit offers, prices, themes and availability yourself</li>
+        <li>Jotform and Google Analytics kept, with a cookie banner</li>
+        <li>Your welcome pop-up and the Christmas countdown</li>
+        <li>Local SEO: titles, Google-readable business details, Google Business Profile tidy-up, address fixed</li>
+      </ul>
+    </div>
+    <div class="tier rec"><span class="flag">I recommend this</span>
+      <h3>Business</h3>
+      <div class="pr">£795 <small>one-off</small></div>
+      <p class="pay">30% non-refundable deposit (£238.50) to start, then £556.50 when it's live and you're happy.</p>
+      <ul><li><b>Everything in Starter</b>, plus:</li></ul>
+      <p class="k">★ The Party Planner: the thing that turns browsing into booking</p>
+      <ul>
+        <li class="plus">Pick a party and theme, then a date from a <b>live calendar</b> showing free, last-slot and booked days</li>
+        <li class="plus">The <b>price builds as they go</b>: children, food, party bags, face paint, with the deposit and balance date worked out</li>
+        <li class="plus">Checks promo codes properly, e.g. "CHRISTMAS: needs 10+ children and paying in full"</li>
+        <li class="plus">Parents can <b>send the plan to the other parent</b> before booking</li>
+        <li class="plus">Hands everything to your Jotform, <b>fully filled in</b>, so nothing is typed twice</li>
+        <li class="plus"><b>Booking insights</b> in HQ: see where parents drop out between "ooh, slime!" and paying the deposit</li>
+        <li class="plus"><b>8 pages, plus a page for every party</b> (50+ ways in from Google, like "dinosaur party sheffield"), a separate Reviews page and a Food &amp; Extras page</li>
+      </ul>
+    </div>
+  </div>
+  <div class="both">
+    <div><b>£0 a month</b>Hosting is free on Cloudflare, in your name. Your only running cost is the domain you already pay for.</div>
+    <div><b>Optional: £30 a month</b>If you'd rather I made the changes for you, it's £30 a month (or £15 a change). It's never required, because HQ lets you do it yourself.</div>
+    <div><b>No surprises</b>Two rounds of changes are included. If you ever want something bigger later, I'll quote it in writing first.</div>
+  </div>
+</div></section>
+
+<section id="hq"><div class="wrap">
+  <div class="sh"><span class="kick">Editing it yourself</span><h2>How HQ works</h2><p>Your site would be built as fast, simple pages hosted on <b>Cloudflare</b>, the same company that already looks after jellybead.co.uk's domain. HQ is a private page on your own site, so there's no separate app to learn.</p></div>
+  <div class="how">
+    <div><b>Log in with a code</b>Go to jellybead.co.uk/hq. Cloudflare emails you a one-time code, so there are no passwords to remember. Only the email addresses you choose can get in (Amber too, if you like).</div>
+    <div><b>Change anything</b>Turn on an offer, change a price, add "Bluey" as a theme, or mark Saturday 1:30 as booked. It's built for your phone.</div>
+    <div><b>Press Publish</b>Your site rebuilds itself and the change is live everywhere in about a minute: banner, party pages, finder, planner and Google.</div>
+    <div><b>Still £0 a month</b>The login, the saving and the publishing all run on Cloudflare's free plan. No subscription, no card needed.</div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>What you'd need to do</h3><ol>
+      <li><b>Add me to your Cloudflare account</b> as a member (a 2-minute email invite), or create a free account in your name if the one your domain uses isn't yours.</li>
+      <li><b>Tell me which email addresses</b> should be able to log in to HQ.</li>
+      <li><b>Keep your Jotform and Google Analytics as they are.</b> I only need the form link and the Analytics ID, which I already have.</li>
+      <li>On launch day, <b>check everything works</b> and say go.</li>
+    </ol></div>
+    <div class="box"><h3>What stays exactly the same</h3><ul>
+      <li>Your domain, <b>jellybead.co.uk</b>, still owned by you</li>
+      <li>Your <b>email</b> (the sparkle@ inbox on Google). I don't touch the email settings.</li>
+      <li>Your <b>Jotform</b>: same form, same deposits, same notifications</li>
+      <li>Your <b>Google Analytics</b> history</li>
+      <li>Your Facebook, Instagram and Google reviews</li>
+    </ul></div>
+  </div>
+  <div class="note"><b>Try it in the demo:</b> open <a href="jelly-bead-index.html#hq">HQ</a>, change a price or switch off the Christmas offer, then go back to the site. In the demo your changes are saved in your own browser, and nobody else sees them.</div>
+</div></section>
+
+<section class="alt" id="seo"><div class="wrap">
+  <div class="sh"><span class="kick">Google</span><h2>The local SEO plan</h2><p>When a Sheffield parent searches "slime party Sheffield" or "kids party Nether Edge", this is how you show up higher.</p></div>
+  <div class="cols" style="margin-top:0">
+    <div class="box"><h3>On your website</h3><ul>
+      <li>A unique, descriptive title and description on every page</li>
+      <li>Business details Google can read: address, phone, opening area, reviews</li>
+      <li>One clear heading per page, and descriptions on every image</li>
+      <li>Fast on phones, which Google ranks on</li>
+      <li>A sitemap submitted to Google Search Console, and old addresses redirected so no links break</li>
+      <li><b>£795:</b> a page for every party, and for each age ("Parties for 7 year olds in Sheffield")</li>
+    </ul></div>
+    <div class="box"><h3>Off your website (I'll do these with you)</h3><ul>
+      <li>Google Business Profile: website link to https, categories checked, "Book" button to your booking page, fresh photos</li>
+      <li>Facebook: address changed to <b>363</b>, real opening hours</li>
+      <li>The same name, address and phone everywhere you're listed</li>
+      <li>A gentle way to ask happy parents for a Google review after each party</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><span class="kick">From "yes" to live</span><h2>Seven steps</h2><p>Your current site stays up the whole time. Nothing changes for your customers until you say go.</p></div>
+  <ol class="steps">
+    <li><b>Choose your version and say "I agree".</b> For £795, a 30% non-refundable deposit invoice goes out and I start as soon as it's paid. For £395, there's no deposit. <span class="who">You</span></li>
+    <li><b>A 10-minute chat</b> to settle the price conflicts, missing prices, team photos and anything you'd like changed. <span class="who">Both</span></li>
+    <li><b>Accounts in your name:</b> add me to Cloudflare and choose your HQ login emails. <span class="who">You · 5 min</span></li>
+    <li><b>I build it on a private preview link.</b> Two rounds of changes are included. <span class="who">Me</span></li>
+    <li><b>Sign off and pay the balance.</b> Nothing goes live before you're happy. <span class="who">You</span></li>
+    <li><b>Go live (about 15 minutes).</b> Your domain already runs through Cloudflare, so there's usually no nameserver change. I point jellybead.co.uk at the new site, leave your email settings alone, and we send a test email together. <span class="who">Me</span></li>
+    <li><b>Handover:</b> a short HQ walkthrough, a written list of your accounts, and free fixes for the first 14 days. <span class="who">Both</span></li>
+  </ol>
+  <div class="note"><b>Honest small print.</b> Every party, price, policy and review in the demo comes from your own website, Facebook page and Google listing. Where something was missing or contradictory, there's a pink dashed note instead of a guess. The calendar availability, the Christmas places count and the advent offer are <b>sample data</b> so you can see how they work. The review wall uses your real reviews, word for word. Once you're happy with the new site, you may be able to cancel your current site-builder plan; that's entirely your call.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <h2>Have a play, then tell me what you think</h2>
+    <p>The best way to judge it is on your phone: find a party, plan one, and change a price in HQ. If it's not for you, just say so, and that's genuinely the end of it.</p>
+    <div class="row"><a class="btn" href="jelly-bead-index.html">Open the demo</a><a class="btn wa" href="https://wa.me/447368593511?text=Hi%20Aidan%2C%20it%27s%20Karla%20from%20Jelly%20Bead%20%E2%80%94%20I%27ve%20had%20a%20look%20at%20the%20demo" target="_blank" rel="noopener">WhatsApp Aidan</a><a class="btn alt" href="mailto:aidan@trabelo.com?subject=Jelly%20Bead%20website">Email Aidan</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Prepared for Jelly Bead by Aidan at <a href="https://trabelo.com" target="_blank" rel="noopener">Trabelo</a>, Sheffield · 15 December 2026</span><span>A free demo. Nothing has been changed on your live site.</span></div></footer>
+</body>
+</html>
