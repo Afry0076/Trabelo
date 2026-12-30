@@ -1,7 +1,9 @@
 (function(){var d=document,q=function(s,r){return (r||d).querySelector(s)},all=function(s,r){return [].slice.call((r||d).querySelectorAll(s))},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var b=q('.burger'),n=q('.bar nav');if(b)b.onclick=function(){b.setAttribute('aria-expanded',n.classList.toggle('on'))};
-/* the question at the top changes the picture behind it */
-var ask=q('.ask'),mat=q('#mat');if(ask)all('.opts button',ask).forEach(function(x,i,l){x.onclick=function(){l.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var a=q('.ans',ask);a.textContent=x.dataset.t;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');if(mat&&mat.set)mat.set(+x.dataset.v,x.dataset.c?x.dataset.c.split(','):null)}});
+/* bring in the second photo once the page is ready, then fade between them */
+var pics=q('.pics');if(pics&&!still)addEventListener('load',function(){setTimeout(function(){var p=d.createElement('picture'),i=new Image();i.alt='';i.onload=function(){pics.appendChild(p);setInterval(function(){if(!d.hidden)pics.classList.toggle('two')},8000)};p.appendChild(i);i.src=innerWidth<701?pics.dataset.bm:pics.dataset.b},3500)});
+/* the question at the top */
+var ask=q('.ask'),mat=q('#mat');if(ask)all('.opts button',ask).forEach(function(x,i,l){x.onclick=function(){l.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var a=q('.ans',ask);a.textContent=x.dataset.t;a.classList.remove('in');void a.offsetWidth;a.classList.add('in');if(mat&&mat.set&&x.dataset.v)mat.set(+x.dataset.v,x.dataset.c?x.dataset.c.split(','):null)}});
 /* things arrive as you scroll */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);var c=q('[data-n]',e.target);if(c)count(c)}})},{rootMargin:'0px 0px -9% 0px'});all('.rv,.st,.cost').forEach(function(x){io.observe(x)});
 function count(x){var t=+x.dataset.n,s=performance.now();if(still)return;(function f(k){var p=Math.min(1,(k-s)/1200);x.textContent=(t*(1-Math.pow(1-p,3))).toFixed(1);if(p<1)requestAnimationFrame(f)})(s)}
