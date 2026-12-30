@@ -1,5 +1,7 @@
 /* The moving material behind each hero. One shader, nine looks. No pictures to download. */
-(function(){var c=document.getElementById('mat');if(!c)return;var D=c.dataset,still=matchMedia('(prefers-reduced-motion:reduce)').matches,gl=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
+(function(){function go(){var c=document.getElementById('mat');if(!c)return;var D=c.dataset,still=matchMedia('(prefers-reduced-motion:reduce)').matches,gl=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
+/* no graphics chip: draw one small still picture instead of moving */
+var gi=gl.getExtension('WEBGL_debug_renderer_info'),soft=/swiftshader|llvmpipe|basic render|software/i.test(gi?gl.getParameter(gi.UNMASKED_RENDERER_WEBGL):'');if(soft)still=true;
 var F=`#version 300 es
 precision highp float;uniform vec2 r;uniform float t,v;uniform int m;uniform vec3 a,b,c;uniform vec4 p[6];out vec4 o;
 float h(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
@@ -22,9 +24,10 @@ function sh(ty,s){var x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShade
 var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 q;void main(){gl_Position=vec4(q,0,1);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(P,'q');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
 var U=function(k){return gl.getUniformLocation(P,k)},ur=U('r'),ut=U('t'),uv=U('v'),up=U('p'),uc=['a','b','c'].map(U),rgb=function(x){x=parseInt(x.slice(1),16);return[(x>>16)/255,(x>>8&255)/255,(x&255)/255]},base=D.c.split(','),cur=base.map(rgb),to=base.map(rgb),v=+D.v,tv=v,T=[],i,lx,ly,on=true,t0=performance.now(),last=0;for(i=0;i<6;i++)T.push([0,0,0,0]);gl.uniform1i(U('m'),+D.m);
-function size(){var s=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.85:.75),w=Math.min(1500,Math.round(c.clientWidth*s)),h=Math.round(w*c.clientHeight/Math.max(1,c.clientWidth));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}}
+function size(){var s=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.85:.75),w=Math.min(soft?360:1500,Math.round(c.clientWidth*s)),h=Math.round(w*c.clientHeight/Math.max(1,c.clientWidth));if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}}
 function draw(k){size();var e=still?1:.07;v+=(tv-v)*e;for(i=0;i<3;i++)for(var j=0;j<3;j++)cur[i][j]+=(to[i][j]-cur[i][j])*e;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,still?8:8+(k-t0)/1000);gl.uniform1f(uv,v);for(i=0;i<3;i++)gl.uniform3fv(uc[i],cur[i]);gl.uniform4fv(up,[].concat.apply([],T));T.forEach(function(x){x[2]*=.94;x[3]*=.94});gl.drawArrays(gl.TRIANGLES,0,3)}
 var slow=0,cnt=0;function loop(k){if(!on)return;var g=k-last;if(g>30){if(last&&cnt++<40&&g>90&&++slow>8){still=true;on=false;draw(0);return}last=k;draw(k)}requestAnimationFrame(loop)}
 var hero=c.parentNode;hero.addEventListener('pointermove',function(e){if(still)return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.height,y=1-(e.clientY-b.top)/b.height;if(lx!==undefined){T.pop();T.unshift([x,y,Math.max(-.09,Math.min(.09,(x-lx)*1.6)),Math.max(-.09,Math.min(.09,(y-ly)*1.6))])}lx=x;ly=y},{passive:true});
 addEventListener('resize',function(){if(still)draw(0)});c.set=function(nv,cs){tv=nv;to=(cs||base).map(rgb);if(still)draw(0)};
-draw(t0);c.classList.add('on');if(!still)new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&(!was||!last))requestAnimationFrame(loop)}).observe(c)})();
+draw(t0);c.classList.add('on');if(!still)new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&(!was||!last))requestAnimationFrame(loop)}).observe(c)}
+var wait=window.requestIdleCallback||function(x){setTimeout(x,60)};if(document.readyState==='complete')wait(go);else addEventListener('load',function(){wait(go)})})();
