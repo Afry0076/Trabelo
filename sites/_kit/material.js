@@ -1,7 +1,7 @@
 /* The moving material behind each hero. One shader, nine looks. No pictures to download. */
 (function(){function go(){var c=document.getElementById('mat');if(!c)return;var D=c.dataset,still=matchMedia('(prefers-reduced-motion:reduce)').matches,gl=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
-/* no graphics chip: draw one small still picture instead of moving */
-var gi=gl.getExtension('WEBGL_debug_renderer_info'),soft=/swiftshader|llvmpipe|basic render|software/i.test(gi?gl.getParameter(gi.UNMASKED_RENDERER_WEBGL):'');if(soft)still=true;
+/* no graphics chip: leave the plain colour gradient behind it, so the page stays quick */
+var gi=gl.getExtension('WEBGL_debug_renderer_info'),soft=/swiftshader|llvmpipe|basic render|software/i.test(gi?gl.getParameter(gi.UNMASKED_RENDERER_WEBGL):'');if(soft)return;
 var F=`#version 300 es
 precision highp float;uniform vec2 r;uniform float t,v;uniform int m;uniform vec3 a,b,c;uniform vec4 p[6];out vec4 o;
 float h(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
